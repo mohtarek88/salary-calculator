@@ -244,11 +244,18 @@ function readInputs(){
 }
 
 function render(){
-  var c = calcCells(readInputs());
+  var inp = readInputs();
+  var c = calcCells(inp);
+  /* اجمالى ساعات الأضافى = total hours - the 200-hour month, so with no shifts
+     and no holiday days entered it would read -200. Those drivers are all zero,
+     so the empty state shows 0 instead. Any real entry keeps the computed value,
+     negative included - that is information, not an artefact. */
+  var noHours = inp.K7 === 0 && inp.L7 === 0 && inp.K21 === 0;
   for (var i = 0; i < OUT_IDS.length; i++){
     var id = OUT_IDS[i];
     var el = document.getElementById("o-" + id);
-    if (el) el.textContent = fmt(c[id]);
+    if (!el) continue;
+    el.textContent = fmt(id === "K14" && noHours ? 0 : c[id]);
   }
 }
 
