@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Time sheet 2</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,Arial,sans-serif;
+    background:#eef1f5;color:#111827;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:14px 12px 44px}
+  header h1{font-size:17px;margin:4px 4px 12px;font-weight:700;color:#0f172a;letter-spacing:.2px}
+  .card{background:#fff;border-radius:16px;padding:10px 14px 12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.05)}
+  .card h2{font-size:12px;font-weight:700;color:#64748b;margin:6px 0 4px;letter-spacing:.4px}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #e8ecf1}
+  .row:last-child{border-bottom:0}
+  .lbl{flex:1 1 auto;font-size:14.5px;line-height:1.4;color:#334155;min-width:0}
+  .val{flex:0 0 auto;font-size:15.5px;font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums;direction:ltr;text-align:center;min-width:98px;padding:6px 8px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a}
+  input.num{flex:0 0 auto;width:106px;font-size:16px;font-family:inherit;font-weight:600;direction:ltr;text-align:center;padding:8px 6px;border-radius:9px;border:1.5px solid #4ade80;background:#f0fdf4;color:#052e16;-webkit-appearance:none;appearance:none}
+  input.num:focus{outline:2px solid #22c55e;outline-offset:1px}
+  input.num::placeholder{color:#86b79a;font-weight:400}
+  .row.total{background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:11px 12px;margin-top:8px}
+  .row.total .lbl{font-weight:700;color:#1e3a8a;font-size:15px}
+  .row.total .val{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;font-size:17px}
+  .grid3{display:grid;grid-template-columns:1fr 80px 80px;gap:6px 8px;align-items:center}
+  .grid3 .h{font-size:12px;font-weight:700;color:#64748b;text-align:center;padding-bottom:2px}
+  .grid3 .lbl{font-size:14px;padding:7px 0}
+  .grid3 .val,.grid3 input.num{width:100%;min-width:0;font-size:14.5px}
+  .grid3 input.num{width:100%}
+  .span2{grid-column:2 / 4}
+  .sep{grid-column:1 / -1;height:0;border-top:1px dashed #e8ecf1;margin:3px 0}
+  @media (max-width:380px){
+    .grid3{grid-template-columns:1fr 70px 70px;gap:6px}
+    .grid3 .lbl{font-size:13px}
+    .val{min-width:88px}
+    input.num{width:96px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Time sheet 2</h1></header>
+
+  <section class="card">
+    <h2>الدخل الشهرى</h2>
+    <div class="row"><label class="lbl" for="D6">الدخل الشهرى الأساسى</label><input class="num" id="D6" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><label class="lbl" for="D7">حافز</label><input class="num" id="D7" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><div class="lbl">أضافى نهارى</div><div class="val" id="o-D8">0</div></div>
+    <div class="row"><div class="lbl">اضافى ليلى</div><div class="val" id="o-D9">0</div></div>
+    <div class="row"><div class="lbl">ايام اجازات رسميه</div><div class="val" id="o-D10">0</div></div>
+    <div class="row"><div class="lbl">خصم التأمينات</div><div class="val" id="o-D11">0</div></div>
+    <div class="row"><div class="lbl">ضريبه الشهر</div><div class="val" id="o-D12">0</div></div>
+    <div class="row"><label class="lbl" for="D13">خصم دمغه</label><input class="num" id="D13" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row total"><div class="lbl">الدخل المستحق</div><div class="val" id="o-D16">0</div></div>
+  </section>
+
+  <section class="card">
+    <h2>الدخل السنوى</h2>
+    <div class="row"><label class="lbl" for="G6">الدخل الشهرى التأمينى</label><input class="num" id="G6" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><div class="lbl">الدخل السنوى المستحق</div><div class="val" id="o-G7">0</div></div>
+    <div class="row"><div class="lbl">الخصم السنوى التأمينى</div><div class="val" id="o-G8">0</div></div>
+    <div class="row"><div class="lbl">الضرايب السنويه</div><div class="val" id="o-G9">0</div></div>
+    <div class="row"><div class="lbl">صافى الدخل السنوى للشهر</div><div class="val" id="o-G10">0</div></div>
+  </section>
+
+  <section class="card">
+    <h2>الورديات والأضافى</h2>
+    <div class="grid3">
+      <div></div><div class="h">نهار</div><div class="h">ليل</div>
+
+      <div class="lbl">عدد الورادى</div>
+      <input class="num" id="K7" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد الورادى - نهار">
+      <input class="num" id="L7" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد الورادى - ليل">
+
+      <div class="lbl">اجمالى ساعات الورديات</div><div class="val" id="o-K9">0</div><div class="val" id="o-L9">0</div>
+      <div class="lbl">اضافى كل ورديه</div><div class="val" id="o-K10">0</div><div class="val" id="o-L10">0</div>
+      <div class="lbl">اجمالى عدد ساعات الورادى</div><div class="val span2" id="o-K11">0</div>
+      <div class="lbl">ساعات اجازات رسميه لم يتم الحضور</div><div class="val" id="o-K12">0</div><div></div>
+      <div class="lbl">اجمالى ساعات الشهر</div><div class="val" id="o-K13">0</div><div></div>
+      <div class="lbl">اجمالى ساعات الأضافى</div><div class="val" id="o-K14">0</div><div></div>
+      <div class="lbl">اجمالى اضافى كل ورديه</div><div class="val" id="o-K15">0</div><div class="val" id="o-L15">0</div>
+      <div class="lbl">عدد الساعات بعد النسبه</div><div class="val" id="o-K17">0</div><div class="val" id="o-L17">0</div>
+      <div class="lbl">اجمالى عدد ساعات الشهر بعد النسبه</div><div class="val" id="o-K18">0</div><div></div>
+      <div class="lbl">سعر الساعه</div><div class="val" id="o-K19">0</div><div></div>
+      <div class="lbl">عدد ايام اجازات رسميه تم الحضور</div>
+      <input class="num" id="K20" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد ايام اجازات رسميه تم الحضور">
+      <div></div>
+      <div class="lbl">عدد ايام اجازات رسميه لم يتم الحضور</div>
+      <input class="num" id="K21" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد ايام اجازات رسميه لم يتم الحضور">
+      <div></div>
+
+      <div class="sep"></div>
+      <div class="lbl">عدد الورادى</div><div class="val" id="o-O8">0</div><div></div>
+      <div class="lbl">عدد ساعات مستحقه للشركه فى اليوم</div><div class="val" id="o-O9">0</div><div></div>
+      <div class="lbl">ساعات الاضافى المستحقه لليوم</div><div class="val" id="o-O11">0</div><div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+
+/* CALC-START */
+function taxPerMonth(A1){
+  if (A1 <= 20000) return 0;
+  var x = A1 - 20000;
+  return (
+    Math.max(Math.min(x, 55000) - 40000, 0) * 0.10 +
+    Math.max(Math.min(x, 70000) - 55000, 0) * 0.15 +
+    Math.max(Math.min(x, 200000) - 70000, 0) * 0.20 +
+    Math.max(Math.min(x, 400000) - 200000, 0) * 0.225 +
+    Math.max(Math.min(x, 1200000) - 400000, 0) * 0.25 +
+    Math.max(A1 - 1220000, 0) * 0.275
+  ) / 12;
+}
+
+function calcCells(inp){
+  var D6 = inp.D6, D7 = inp.D7, D13 = inp.D13, G6 = inp.G6;
+  var K7 = inp.K7, L7 = inp.L7, K20 = inp.K20, K21 = inp.K21;
+
+  /* red cells from the sheet: fixed values used in the formulas, never shown */
+  var K8 = 12, L8 = 12, O7 = 200, O10 = 12, K16 = 1.35, L16 = 1.7;
+
+  var K19 = D6 / 240;
+  var O8  = K7 + L7;
+  var O9  = O8 === 0 ? 0 : O7 / O8;
+  var O11 = O10 - O9;
+  var K10 = O11 * K7;
+  var L10 = O11 * L7;
+  var K9  = K7 * K8;
+  var L9  = L7 * L8;
+  var K11 = K9 + L9;
+  var K12 = K21 * 8;
+  var K13 = K12 + K11;
+  var K14 = K13 - 200;
+  var K15 = K10 + K12;
+  var L15 = L10;
+  var K17 = K15 * K16;
+  var L17 = L15 * L16;
+  var K18 = L17 + K17;
+  var D8  = K19 * K17;
+  var D9  = K19 * L17;
+  var D10 = K19 * 8 * 2 * K20;
+  var D11 = G6 * 0.11;
+  var G7  = (D6 + D7 + D8 + D9 + D10) * 12;
+  var G8  = D11 * 12;
+  var G10 = G7 - G8;
+  var A1  = G10;              /* sheet cell A1 = G10, feeds the tax formula */
+  var D12 = taxPerMonth(A1);
+  var G9  = D12 * 12;
+  var D16 = (D6 + D7 + D8 + D9 + D10) - (D11 + D12 + D13);
+
+  return {A1:A1, D8:D8, D9:D9, D10:D10, D11:D11, D12:D12, D16:D16,
+          G7:G7, G8:G8, G9:G9, G10:G10,
+          K9:K9, L9:L9, K10:K10, L10:L10, K11:K11, K12:K12, K13:K13, K14:K14,
+          K15:K15, L15:L15, K17:K17, L17:L17, K18:K18, K19:K19,
+          O8:O8, O9:O9, O11:O11};
+}
+/* CALC-END */
+
+/* Accepts Western digits, Arabic-Indic digits (٠-٩), Persian digits (۰-۹),
+   the Arabic decimal separator (٫) and comma/space thousands separators. */
+function parseNum(raw){
+  if (raw === null || raw === undefined) return 0;
+  var s = String(raw);
+  s = s.replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
+  s = s.replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); });
+  s = s.replace(/[\u066B\u060C]/g, ".").replace(/\u066C/g, "");
+  s = s.replace(/[\s\u00A0\u202F]/g, "").replace(/,/g, "");
+  s = s.replace(/[^0-9.\-]/g, "");
+  var neg = false;
+  if (s.charAt(0) === "-") { neg = true; s = s.slice(1); }
+  s = s.replace(/-/g, "");
+  var v = parseFloat(s);
+  if (!isFinite(v)) return 0;
+  return neg ? -v : v;
+}
+
+function fmt(n){
+  if (!isFinite(n)) return "—";
+  var r = Math.round(n * 100) / 100;
+  if (Math.abs(r) < 0.005) r = 0;
+  return r.toLocaleString("en-US", {maximumFractionDigits:2, minimumFractionDigits:0});
+}
+
+var IN_IDS = ["D6","D7","D13","G6","K7","L7","K20","K21"];
+var OUT_IDS = ["D8","D9","D10","D11","D12","D16","G7","G8","G9","G10",
+               "K9","L9","K10","L10","K11","K12","K13","K14","K15","L15",
+               "K17","L17","K18","K19","O8","O9","O11"];
+
+function readInputs(){
+  var o = {};
+  for (var i = 0; i < IN_IDS.length; i++){
+    var el = document.getElementById(IN_IDS[i]);
+    o[IN_IDS[i]] = el ? parseNum(el.value) : 0;
+  }
+  return o;
+}
+
+function render(){
+  var c = calcCells(readInputs());
+  for (var i = 0; i < OUT_IDS.length; i++){
+    var id = OUT_IDS[i];
+    var el = document.getElementById("o-" + id);
+    if (el) el.textContent = fmt(c[id]);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  var inputs = document.querySelectorAll("input.num");
+  for (var i = 0; i < inputs.length; i++){
+    inputs[i].addEventListener("input", render);
+    inputs[i].addEventListener("change", render);
+  }
+  render();
+});
+</script>
+</body>
+</html>
