@@ -33,6 +33,7 @@
 <meta name="twitter:image" content="https://mohtarek88.github.io/salary-calculator/og-image.png">
 <style>
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0;padding:0}
   body{
     font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,Arial,sans-serif;
@@ -63,6 +64,7 @@
   .install{display:block;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #1e3a8a;background:#fff;color:#1e3a8a;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
   .install:active{background:#eff6ff}
   .installhelp{margin-top:8px;padding:10px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:13.5px;line-height:1.6}
+  .note{margin:9px 2px 0;font-size:12px;line-height:1.65;color:#64748b;text-align:right}
   .pairbox{display:flex;gap:8px;flex:0 0 auto}
   .paircol{display:flex;flex-direction:column;align-items:center;gap:2px}
   .paircol .cap{font-size:11px;font-weight:700;color:#64748b}
@@ -82,6 +84,7 @@
   <div class="installbar">
     <button id="installBtn" class="install" type="button">تثبيت على الموبايل</button>
     <div id="installHelp" class="installhelp" hidden></div>
+    <p class="note">الأرقام هنا تقديرية للاسترشاد، والدخل المستحق النهائي ممكن يختلف عن راتبك الفعلي.</p>
   </div>
 
   <section class="card">

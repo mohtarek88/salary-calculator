@@ -1,5 +1,5 @@
 /* Salary Calculator _ Mahmoud Wageeh - offline cache */
-var CACHE = "salary-calculator-v3";
+var CACHE = "salary-calculator-v4";
 var ASSETS = [
   "./",
   "./index.html",
