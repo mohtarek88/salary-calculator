@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Salary Calc">
 <title>Salary Calculator _ Mahmoud Wageeh</title>
 <style>
   *{box-sizing:border-box}
@@ -33,6 +40,10 @@
   .grid3 input.num{width:100%}
   .span2{grid-column:2 / 4}
   .sep{grid-column:1 / -1;height:0;border-top:1px dashed #e8ecf1;margin:3px 0}
+  .installbar{margin:0 4px 12px}
+  .install{display:block;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #1e3a8a;background:#fff;color:#1e3a8a;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+  .install:active{background:#eff6ff}
+  .installhelp{margin-top:8px;padding:10px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:13.5px;line-height:1.6}
   .pairbox{display:flex;gap:8px;flex:0 0 auto}
   .paircol{display:flex;flex-direction:column;align-items:center;gap:2px}
   .paircol .cap{font-size:11px;font-weight:700;color:#64748b}
@@ -48,6 +59,11 @@
 <body>
 <div class="wrap">
   <header><h1>Salary Calculator _ Mahmoud Wageeh</h1></header>
+
+  <div class="installbar">
+    <button id="installBtn" class="install" type="button">تثبيت على الموبايل</button>
+    <div id="installHelp" class="installhelp" hidden></div>
+  </div>
 
   <section class="card">
     <h2>بيانات مطلوبة</h2>
@@ -212,6 +228,68 @@ function render(){
     var el = document.getElementById("o-" + id);
     if (el) el.textContent = fmt(c[id]);
   }
+}
+
+/* install control and offline support */
+var installBtn = document.getElementById("installBtn");
+var installHelp = document.getElementById("installHelp");
+var deferredPrompt = null;
+
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+         window.navigator.standalone === true;
+}
+function hideInstall(){
+  if (installBtn) installBtn.hidden = true;
+  if (installHelp) installHelp.hidden = true;
+}
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+});
+window.addEventListener("appinstalled", function(){
+  deferredPrompt = null;
+  hideInstall();
+});
+
+if (installBtn){
+  installBtn.addEventListener("click", function(){
+    if (deferredPrompt){
+      var prompt = deferredPrompt;
+      deferredPrompt = null;
+      prompt.prompt();
+      var choice = prompt.userChoice;
+      if (choice && choice.then){
+        choice.then(function(result){
+          if (result && result.outcome === "accepted") hideInstall();
+        }).catch(function(){});
+      }
+      return;
+    }
+    installHelp.hidden = false;
+    installHelp.textContent = isIOS()
+      ? "على الآيفون: اضغط زرار المشاركة (المربع اللي فيه سهم) تحت في سفاري، وبعدين اختار \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb."
+      : "من قائمة المتصفح (\u22ee) اختار \u00ab\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u00bb \u0623\u0648 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb.";
+  });
+}
+
+if (isStandalone()) hideInstall();
+if (window.matchMedia){
+  var standaloneQuery = window.matchMedia("(display-mode: standalone)");
+  if (standaloneQuery.addEventListener){
+    standaloneQuery.addEventListener("change", function(){ if (isStandalone()) hideInstall(); });
+  }
+}
+
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function(){
