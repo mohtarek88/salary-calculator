@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Time sheet 2</title>
+<title>Salary Calculator</title>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -33,6 +33,10 @@
   .grid3 input.num{width:100%}
   .span2{grid-column:2 / 4}
   .sep{grid-column:1 / -1;height:0;border-top:1px dashed #e8ecf1;margin:3px 0}
+  .pairbox{display:flex;gap:8px;flex:0 0 auto}
+  .paircol{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .paircol .cap{font-size:11px;font-weight:700;color:#64748b}
+  .paircol input.num{width:84px}
   @media (max-width:380px){
     .grid3{grid-template-columns:1fr 70px 70px;gap:6px}
     .grid3 .lbl{font-size:13px}
@@ -43,17 +47,29 @@
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Time sheet 2</h1></header>
+  <header><h1>Salary Calculator</h1></header>
+
+  <section class="card">
+    <h2>بيانات مطلوبة</h2>
+    <div class="row"><label class="lbl" for="D6">الدخل الشهرى الأساسى</label><input class="num" id="D6" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><label class="lbl" for="D7">حافز</label><input class="num" id="D7" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><label class="lbl" for="D11">خصم التأمينات</label><input class="num" id="D11" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><label class="lbl" for="D13">خصومات اخرى</label><input class="num" id="D13" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row">
+      <div class="lbl">عدد الورادى</div>
+      <div class="pairbox">
+        <div class="paircol"><span class="cap">نهار</span><input class="num" id="K7" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد الورادى - نهار"></div>
+        <div class="paircol"><span class="cap">ليل</span><input class="num" id="L7" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد الورادى - ليل"></div>
+      </div>
+    </div>
+    <div class="row"><label class="lbl" for="K20">عدد ايام اجازات رسميه تم الحضور</label><input class="num" id="K20" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><label class="lbl" for="K21">عدد ايام اجازات رسميه لم يتم الحضور</label><input class="num" id="K21" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+  </section>
 
   <section class="card">
     <h2>الورديات والأضافى</h2>
     <div class="grid3">
       <div></div><div class="h">نهار</div><div class="h">ليل</div>
-
-      <div class="lbl">عدد الورادى</div>
-      <input class="num" id="K7" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد الورادى - نهار">
-      <input class="num" id="L7" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد الورادى - ليل">
-
       <div class="lbl">اجمالى ساعات الورديات</div><div class="val" id="o-K9">0</div><div class="val" id="o-L9">0</div>
       <div class="lbl">اضافى كل ورديه</div><div class="val" id="o-K10">0</div><div class="val" id="o-L10">0</div>
       <div class="lbl">اجمالى عدد ساعات الورادى</div><div class="val span2" id="o-K11">0</div>
@@ -61,12 +77,6 @@
       <div class="lbl">اجمالى ساعات الشهر</div><div class="val" id="o-K13">0</div><div></div>
       <div class="lbl">اجمالى ساعات الأضافى</div><div class="val" id="o-K14">0</div><div></div>
       <div class="lbl">سعر الساعه</div><div class="val" id="o-K19">0</div><div></div>
-      <div class="lbl">عدد ايام اجازات رسميه تم الحضور</div>
-      <input class="num" id="K20" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد ايام اجازات رسميه تم الحضور">
-      <div></div>
-      <div class="lbl">عدد ايام اجازات رسميه لم يتم الحضور</div>
-      <input class="num" id="K21" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد ايام اجازات رسميه لم يتم الحضور">
-      <div></div>
 
       <div class="sep"></div>
       <div class="lbl">عدد الورادى</div><div class="val" id="o-O8">0</div><div></div>
@@ -75,14 +85,10 @@
 
   <section class="card">
     <h2>الدخل الشهرى</h2>
-    <div class="row"><label class="lbl" for="D6">الدخل الشهرى الأساسى</label><input class="num" id="D6" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
-    <div class="row"><label class="lbl" for="D7">حافز</label><input class="num" id="D7" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
     <div class="row"><div class="lbl">أضافى نهارى</div><div class="val" id="o-D8">0</div></div>
     <div class="row"><div class="lbl">اضافى ليلى</div><div class="val" id="o-D9">0</div></div>
     <div class="row"><div class="lbl">ايام اجازات رسميه</div><div class="val" id="o-D10">0</div></div>
-    <div class="row"><label class="lbl" for="D11">خصم التأمينات</label><input class="num" id="D11" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
     <div class="row"><div class="lbl">ضريبه الشهر</div><div class="val" id="o-D12">0</div></div>
-    <div class="row"><label class="lbl" for="D13">خصومات اخرى</label><input class="num" id="D13" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
   </section>
 
   <section class="card">
