@@ -60,9 +60,6 @@
       <div class="lbl">ساعات اجازات رسميه لم يتم الحضور</div><div class="val" id="o-K12">0</div><div></div>
       <div class="lbl">اجمالى ساعات الشهر</div><div class="val" id="o-K13">0</div><div></div>
       <div class="lbl">اجمالى ساعات الأضافى</div><div class="val" id="o-K14">0</div><div></div>
-      <div class="lbl">اجمالى اضافى كل ورديه</div><div class="val" id="o-K15">0</div><div class="val" id="o-L15">0</div>
-      <div class="lbl">عدد الساعات بعد النسبه</div><div class="val" id="o-K17">0</div><div class="val" id="o-L17">0</div>
-      <div class="lbl">اجمالى عدد ساعات الشهر بعد النسبه</div><div class="val" id="o-K18">0</div><div></div>
       <div class="lbl">سعر الساعه</div><div class="val" id="o-K19">0</div><div></div>
       <div class="lbl">عدد ايام اجازات رسميه تم الحضور</div>
       <input class="num" id="K20" type="text" inputmode="decimal" autocomplete="off" aria-label="عدد ايام اجازات رسميه تم الحضور">
@@ -73,8 +70,6 @@
 
       <div class="sep"></div>
       <div class="lbl">عدد الورادى</div><div class="val" id="o-O8">0</div><div></div>
-      <div class="lbl">عدد ساعات مستحقه للشركه فى اليوم</div><div class="val" id="o-O9">0</div><div></div>
-      <div class="lbl">ساعات الاضافى المستحقه لليوم</div><div class="val" id="o-O11">0</div><div></div>
     </div>
   </section>
 
@@ -85,14 +80,14 @@
     <div class="row"><div class="lbl">أضافى نهارى</div><div class="val" id="o-D8">0</div></div>
     <div class="row"><div class="lbl">اضافى ليلى</div><div class="val" id="o-D9">0</div></div>
     <div class="row"><div class="lbl">ايام اجازات رسميه</div><div class="val" id="o-D10">0</div></div>
-    <div class="row"><div class="lbl">خصم التأمينات</div><div class="val" id="o-D11">0</div></div>
+    <div class="row"><label class="lbl" for="D11">خصم التأمينات</label><input class="num" id="D11" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
     <div class="row"><div class="lbl">ضريبه الشهر</div><div class="val" id="o-D12">0</div></div>
-    <div class="row"><label class="lbl" for="D13">خصم دمغه</label><input class="num" id="D13" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><label class="lbl" for="D13">خصومات اخرى</label><input class="num" id="D13" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
   </section>
 
   <section class="card">
     <h2>الدخل السنوى</h2>
-    <div class="row"><label class="lbl" for="G6">الدخل الشهرى التأمينى</label><input class="num" id="G6" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div>
+    <div class="row"><div class="lbl">الدخل الشهرى التأمينى</div><div class="val" id="o-G6">0</div></div>
     <div class="row"><div class="lbl">الدخل السنوى المستحق</div><div class="val" id="o-G7">0</div></div>
     <div class="row"><div class="lbl">الخصم السنوى التأمينى</div><div class="val" id="o-G8">0</div></div>
     <div class="row"><div class="lbl">الضرايب السنويه</div><div class="val" id="o-G9">0</div></div>
@@ -123,7 +118,7 @@ function taxPerMonth(A1){
 }
 
 function calcCells(inp){
-  var D6 = inp.D6, D7 = inp.D7, D13 = inp.D13, G6 = inp.G6;
+  var D6 = inp.D6, D7 = inp.D7, D13 = inp.D13, D11 = inp.D11;
   var K7 = inp.K7, L7 = inp.L7, K20 = inp.K20, K21 = inp.K21;
 
   /* red cells from the sheet: fixed values used in the formulas, never shown */
@@ -149,7 +144,7 @@ function calcCells(inp){
   var D8  = K19 * K17;
   var D9  = K19 * L17;
   var D10 = K19 * 8 * 2 * K20;
-  var D11 = G6 * 0.11;
+  var G6  = D11 * (1 / 0.11);   /* الدخل الشهرى التأمينى = خصم التأمينات / 0.11 */
   var G7  = (D6 + D7 + D8 + D9 + D10) * 12;
   var G8  = D11 * 12;
   var G10 = G7 - G8;
@@ -159,7 +154,7 @@ function calcCells(inp){
   var D16 = (D6 + D7 + D8 + D9 + D10) - (D11 + D12 + D13);
 
   return {A1:A1, D8:D8, D9:D9, D10:D10, D11:D11, D12:D12, D16:D16,
-          G7:G7, G8:G8, G9:G9, G10:G10,
+          G6:G6, G7:G7, G8:G8, G9:G9, G10:G10,
           K9:K9, L9:L9, K10:K10, L10:L10, K11:K11, K12:K12, K13:K13, K14:K14,
           K15:K15, L15:L15, K17:K17, L17:L17, K18:K18, K19:K19,
           O8:O8, O9:O9, O11:O11};
@@ -191,10 +186,9 @@ function fmt(n){
   return r.toLocaleString("en-US", {maximumFractionDigits:2, minimumFractionDigits:0});
 }
 
-var IN_IDS = ["D6","D7","D13","G6","K7","L7","K20","K21"];
-var OUT_IDS = ["D8","D9","D10","D11","D12","D16","G7","G8","G9","G10",
-               "K9","L9","K10","L10","K11","K12","K13","K14","K15","L15",
-               "K17","L17","K18","K19","O8","O9","O11"];
+var IN_IDS = ["D6","D7","D11","D13","K7","L7","K20","K21"];
+var OUT_IDS = ["D8","D9","D10","D12","D16","G6","G7","G8","G9","G10",
+               "K9","L9","K10","L10","K11","K12","K13","K14","K19","O8"];
 
 function readInputs(){
   var o = {};
