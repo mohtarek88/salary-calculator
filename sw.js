@@ -1,5 +1,5 @@
 /* Salary Calculator _ Mahmoud Wageeh - offline cache */
-var CACHE = "salary-calculator-v2";
+var CACHE = "salary-calculator-v3";
 var ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,10 @@ var ASSETS = [
   "./icon-512.png",
   "./icon-maskable-192.png",
   "./icon-maskable-512.png",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
+  "./favicon.ico",
+  "./favicon-32.png",
+  "./favicon-180.png"
 ];
 
 self.addEventListener("install", function (event) {
