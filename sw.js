@@ -1,5 +1,5 @@
 /* Salary Calculator _ Mahmoud Wageeh - offline cache */
-var CACHE = "salary-calculator-v8";
+var CACHE = "salary-calculator-v9";
 var ASSETS = [
   "./",
   "./index.html",
@@ -39,6 +39,31 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   if (new URL(request.url).origin !== self.location.origin) return;
 
+  /* The page itself: network first, so a new version shows on the first launch.
+     The cached copy is refreshed from the network and kept as the offline fallback. */
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) {
+            cache.put("./index.html", copy);
+          }).catch(function () {});
+        }
+        return response;
+      }).catch(function () {
+        return caches.match("./index.html").then(function (hit) {
+          if (hit) return hit;
+          return caches.match(request).then(function (fallback) {
+            return fallback || new Response("", { status: 504, statusText: "offline" });
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  /* Everything else (icons, manifest): cache first. */
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
@@ -49,7 +74,6 @@ self.addEventListener("fetch", function (event) {
         }).catch(function () {});
         return response;
       }).catch(function () {
-        if (request.mode === "navigate") return caches.match("./index.html");
         return new Response("", { status: 504, statusText: "offline" });
       });
     })
